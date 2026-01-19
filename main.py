@@ -1,6 +1,10 @@
+# framework
 from fastapi import FastAPI, UploadFile, File
+
+# lib
 from skimage.io import imread
 
+# seus imports locais
 from .src.preprocessingimage import preprocess_image
 from .src.classifydocument import classify_document as classify_doc
 

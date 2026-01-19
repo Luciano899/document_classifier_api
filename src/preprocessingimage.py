@@ -1,7 +1,8 @@
+# lib
+import numpy as np
 from skimage.io import imread
 from skimage.transform import resize
 from skimage.feature import hog
-import numpy as np
 
 def preprocess_image(image: np.ndarray) -> np.ndarray:
     '''
