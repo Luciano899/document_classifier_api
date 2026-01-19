@@ -9,6 +9,7 @@ from .src.preprocessingimage import preprocess_image
 from .src.classifydocument import classify_document as classify_doc
 
 app = FastAPI()
+
 @app.post("/classifydocument")
 async def classify_document(file: UploadFile = File(...)) -> dict:
   '''
