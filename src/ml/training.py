@@ -1,10 +1,11 @@
+# lib
+import os
+import pickle
+import numpy as np
+import matplotlib.pyplot as plt
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score, ConfusionMatrixDisplay
 from sklearn.model_selection import train_test_split
-import numpy as np
-import os
-import pickle
-import matplotlib.pyplot as plt
 
 processed_path = r'C:\Users\lucia\Desktop\UFPI\pseudo-orientacao\processed_sample'
 
@@ -14,7 +15,6 @@ Y = np.load(os.path.join(processed_path, 'Y.npy'))
 
 X_train, X_test, Y_train, Y_test = train_test_split(X.reshape(len(X), -1), Y, test_size=0.2, random_state=42)
 
-# Features HOG já estão normalizadas, não dividir por 255
 model.fit(X_train, Y_train)
 Y_pred = model.predict(X_test)
 

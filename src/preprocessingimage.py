@@ -9,9 +9,9 @@ def preprocess_image(image: np.ndarray) -> np.ndarray:
     Realiza o pré-processamento da imagem do documento para extração de características.
 
     Parâmetros:
-    
+
     image : np.ndarray - Imagem do documento a ser pré-processada.
-    
+
     Returns:
 
     np.ndarray - Vetor de características extraídas da imagem.
@@ -29,5 +29,5 @@ def preprocess_image(image: np.ndarray) -> np.ndarray:
         transform_sqrt=True,
         channel_axis=-1  # Especifica que o último eixo são os canais de cor (RGB)
     )
-    
+
     return features
