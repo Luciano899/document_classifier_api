@@ -3,14 +3,19 @@ from fastapi import FastAPI, UploadFile, File
 
 # lib
 from skimage.io import imread
+import os
 
 # imports locais
-from .src.preprocessingimage import preprocess_image
-from .src.classifydocument import classify_document as classify_doc
+from src.preprocessingimage import preprocess_image
+from src.classifydocument import classify_document as classify_doc
 
 app = FastAPI()
 
-@app.post("/classifydocument")
+# Caminho relativo do modelo
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, 'models', 'document_classification_model_rfc.pkl')
+
+@app.post("/classify-document")
 async def classify_document(file: UploadFile = File(...)) -> dict:
   '''
   Classificação de documento a partir de uma imagem enviada via upload.
@@ -27,7 +32,7 @@ async def classify_document(file: UploadFile = File(...)) -> dict:
   
   pre_processed_image = preprocess_image(image)
   
-  predicted_class, confidence = classify_doc(pre_processed_image, model_path=r'C:\Users\lucia\Desktop\UFPI\pseudo-orientacao\processed_sample\document_classification_model_rfc.pkl')
+  predicted_class, confidence = classify_doc(pre_processed_image, model_path=MODEL_PATH)
 
   return {
     "class": predicted_class, 

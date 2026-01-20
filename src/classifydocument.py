@@ -29,7 +29,7 @@ def classify_document(pre_processed_image: np.ndarray, model_path: str) -> tuple
     class_index = np.argmax(probabilities)
     class_labels = model.classes_
 
-    if conf < 0.8:
+    if conf < 0.75:
       predicted_class = 'Unknown'
       conf = 1.0
     else:
